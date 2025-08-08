@@ -1,6 +1,6 @@
 /**
  * Created V/08/05/2009
- * Updated V/17/10/2023
+ * Updated V/02/05/2025
  *
  * Copyright 2008-2025 | Fabrice Creuzot (luigifab) <code~luigifab~fr>
  * https://github.com/luigifab/apijs
@@ -142,11 +142,11 @@ div[id="apijsDialog"] * { margin:0; padding:0; }
 
 #apijsBox dl.media dt { position:relative; display:flex; flex-direction:column; flex:1; overflow:hidden; }
 #apijsBox dl.media dt img, #apijsBox dl.media dt video, #apijsBox dl.media dt iframe { flex:1 1 auto; height:100%; visibility:hidden; }
-#apijsBox dl.media dt img { image-rendering:optimizeQuality; image-rendering:-moz-crisp-edges; object-fit:scale-down; }
+#apijsBox dl.media dt img { image-rendering:optimizeQuality; object-fit:scale-down; }
 #apijsBox dl.media dt video { outline:0; cursor:pointer; }
 #apijsBox dl.media dt div.apijsplayer { position:absolute; right:0; bottom:0; left:0; }
 
-#apijsBox dl.media dd { line-height:1.5rem; font-size:0.85em; background-color:#666; }
+#apijsBox dl.media dd { line-height:1.5rem; font-size:0.9em; background-color:#666; }
 #apijsBox dl.media dd span { margin:0 0.6em; font-size:0.9em; font-style:italic; }
 
 /* &&&&&&&&&&&&&&&&&&&& bouton de fermeture &&& */

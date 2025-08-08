@@ -1,6 +1,6 @@
 /**
  * Created J/03/12/2009
- * Updated D/09/03/2025
+ * Updated L/28/07/2025
  *
  * Copyright 2008-2025 | Fabrice Creuzot (luigifab) <code~luigifab~fr>
  * https://github.com/luigifab/apijs
@@ -46,7 +46,7 @@ var apijs = new (function () {
 
 	"use strict";
 	this.core = {};
-	this.version = 697;
+	this.version = 698;
 
 	this.config = {
 		lang: 'auto',
@@ -85,7 +85,7 @@ var apijs = new (function () {
 				console.error('APIJS warning invalid cachekey for script:apijs.min.js?x, it must be ?v=' + this.version);
 		}
 
-		// instancie
+		// starting
 		this.i18n = new this.core.i18n();
 		//this.select = new this.core.select();
 		this.dialog = new this.core.dialog();
@@ -93,7 +93,6 @@ var apijs = new (function () {
 		this.slideshow = new this.core.slideshow();
 		self.dispatchEvent(new CustomEvent('apijsbeforeload'));
 
-		// démarre
 		this.i18n.init();
 		this.slideshow.init();
 		//this.select.init();
@@ -110,13 +109,11 @@ var apijs = new (function () {
 			console.info('APIJS successfully started');
 		}
 
-		// événement
 		self.dispatchEvent(new CustomEvent('apijsload'));
 	};
 
 	this.formatNumber = function (nb, dec) {
 
-		// par défaut 2 chiffres
 		var dgt = (typeof dec == 'number') ? dec : ((dec === false) ? 0 : 2), str;
 
 		// Firefox 29+ pas 27+, (iOS) Safari 10+ pas 9+
@@ -127,7 +124,6 @@ var apijs = new (function () {
 			str = nb.toFixed(dgt);
 		}
 
-		// conserve 00 si on veut vraiment 2 chiffres
 		return (typeof dec == 'number') ? str : str.replace(/[.,]00$/, '');
 	};
 
