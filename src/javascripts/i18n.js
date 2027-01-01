@@ -1,8 +1,8 @@
 /**
  * Created S/05/06/2010
- * Updated D/03/12/2023
+ * Updated J/03/12/2026
  *
- * Copyright 2008-2025 | Fabrice Creuzot (luigifab) <code~luigifab~fr>
+ * Copyright 2008-2027 | Fabrice Creuzot (luigifab) <code~luigifab~fr>
  * https://github.com/luigifab/apijs
  *
  * This program is free software, you can redistribute it or modify
@@ -50,13 +50,17 @@ apijs.core.i18n = function () {
 			107: "Nächstes",
 			108: "Datei wählen",
 			109: "Dateien wählen",
-			124: "Verarbeitung läuft...",
+			124: "Vorgang läuft...",
+			125: "Senden läuft...",
+			126: "Verarbeitung läuft...",
+			127: "Ziehen Sie Ihre Dateien hierher und legen Sie sie ab",
 			132: "videospur",
 			133: "audiospur",
 			134: "untertitel",
 			135: "aus",
+			141: "erstes/letztes",
 			142: "vorheriges/nächstes",
-			143: "wiedergabe/pause",
+			143: "abspielen/pause",
 			144: "rückwärts/vorwärts",
 			145: "leiser/lauter",
 			146: "ton aus",
@@ -64,25 +68,26 @@ apijs.core.i18n = function () {
 			148: "beenden",
 			149: "Ende",
 			150: "Esc",
-			161: "Alle Dateien wurden akzeptiert.",
+			161: "Alle Dateien werden akzeptiert.",
 			162: "Akzeptiertes Dateiformat: §.",
-			163: "Akzeptiertes Dateiformate: § und §.",
+			163: "Akzeptierte Dateiformate: § und §.",
 			164: "Maximale Größe: § MB.",
+			165: "Maximale Größe pro Datei: § MB.|Maximale Gesamtgröße: § MB.",
 			167: "Unerlaubtes Format",
-			168: "Format zu gross",
+			168: "Zu groß",
 			169: "Leere Datei",
 			181: "§% - § kB/s - Noch § Minuten",
 			182: "§% - § kB/s - Noch § Minute",
 			183: "§% - § kB/s - Noch § Sekunden",
-			185: "§% - bis § kB/s in § Minuten",
-			186: "§% - bis § kB/s in § Minute",
-			187: "§% - bis § kB/s in § Sekunden",
-			188: "§% - bis § kB/s",
+			185: "§% - mit § kB/s in § Minuten",
+			186: "§% - mit § kB/s in § Minute",
+			187: "§% - mit § kB/s in § Sekunden",
+			188: "§% - mit § kB/s",
 			191: "Abbrechen",
 			192: "Sind Sie sicher? [span]Ja[/span] - Nein",
 			193: "Es ist ein unerwarteter Fehler aufgetreten... Bitte versuchen Sie es noch einmal.",
-			194: "Es ist ein Fehler beim Senden.",
-			195: "Es ist ein Fehler bei der Verarbeitung.",
+			194: "Es ist ein Fehler beim Senden aufgetreten.",
+			195: "Es ist ein Fehler bei der Verarbeitung aufgetreten.",
 			196: "Wir laden Sie ein es erneut zu [a §]versuchen[/a]."
 		},
 		el: {
@@ -118,7 +123,7 @@ apijs.core.i18n = function () {
 			109: "Choose one or multiple files",
 			124: "Operation in progress...",
 			125: "Upload in progress...",
-			126: "Processing file in progress...",
+			126: "Processing in progress...",
 			127: "Drag and drop your files here",
 			131: "video",
 			132: "video track",
@@ -139,7 +144,7 @@ apijs.core.i18n = function () {
 			162: "Accepted file format: §.",
 			163: "Accepted file formats: § and §.",
 			164: "Maximum size: § MB.",
-			165: "Maximum size by file: § MB.|Total maximum size: § MB.",
+			165: "Maximum size per file: § MB.|Total maximum size: § MB.",
 			166: "§ MB",
 			167: "Format not allowed",
 			168: "Size too large",
@@ -154,7 +159,7 @@ apijs.core.i18n = function () {
 			188: "§% - at § kB/s",
 			191: "Interrupt",
 			192: "Are you sure? [span]Yes[/span] - No",
-			193: "It seems that an unlikely mistake just happened... Please try again.",
+			193: "It seems that an unlikely error just happened... Please try again.",
 			194: "An error occurred while sending.",
 			195: "An error occurred while processing.",
 			196: "We invite you to [a §]try again[/a]."
@@ -166,18 +171,20 @@ apijs.core.i18n = function () {
 			105: "Cerrar",
 			106: "Anterior",
 			107: "Siguiente",
-			108: "Elegir un fichero",
-			109: "Elegir uno o varios ficheros",
+			108: "Seleccionar un archivo",
+			109: "Seleccionar uno o varios archivos",
 			124: "Operación en curso...",
 			125: "Envío en progreso...",
-			126: "Tratamiento en curso...",
+			126: "Procesamiento en curso...",
+			127: "Arrastre y suelte sus archivos aquí",
 			131: "vídeo",
 			132: "pista de vídeo",
 			133: "pista de audio",
 			134: "subtítulos",
 			135: "desactivar",
+			141: "primero/último",
 			142: "anterior/siguiente",
-			143: "reproducir/pausa",
+			143: "reproducir/pausar",
 			144: "retroceder/avanzar",
 			145: "bajar/subir volumen",
 			146: "silenciar",
@@ -189,12 +196,12 @@ apijs.core.i18n = function () {
 			162: "Formato de archivo aceptado: §.",
 			163: "Formatos de archivos aceptados: § y §.",
 			164: "Tamaño máximo: § MB.",
-			165: "Tamaño máximo por fichero: § Mo.|Tamaño máximo total: § Mo.",
+			165: "Tamaño máximo por archivo: § MB.|Tamaño máximo total: § MB.",
 			167: "Formato no autorizado",
-			168: "Tamaño demasiado importante",
-			169: "Fichero vacío",
+			168: "Tamaño demasiado grande",
+			169: "Archivo vacío",
 			181: "§% - § kB/s - § minutos restantes",
-			182: "§% - § kB/s - § minuto restantes",
+			182: "§% - § kB/s - § minuto restante",
 			183: "§% - § kB/s - § segundos restantes",
 			185: "§% - a § kB/s en § minutos",
 			186: "§% - a § kB/s en § minuto",
@@ -202,7 +209,7 @@ apijs.core.i18n = function () {
 			188: "§% - a § kB/s",
 			191: "Interrumpir",
 			192: "¿Está seguro(a)? [span]Sí[/span] - No",
-			193: "Parece que un error improbable acabo de ocurrir... Por favor, inténtelo de nuevo.",
+			193: "Parece que un error improbable acaba de ocurrir... Por favor, inténtelo de nuevo.",
 			194: "Se produjo un error durante el envío.",
 			195: "Se produjo un error durante el procesamiento.",
 			196: "Le invitamos a [a §]intentar de nuevo[/a]."
@@ -237,7 +244,7 @@ apijs.core.i18n = function () {
 			162: "Format de fichier accepté : §.",
 			163: "Formats de fichier acceptés : § et §.",
 			164: "Taille maximale : § Mo.",
-			165: "Taille maximale par fichier : § Mo.|Taille maximale total : § Mo.",
+			165: "Taille maximale par fichier : § Mo.|Taille maximale totale : § Mo.",
 			166: "§ Mo",
 			167: "Format non autorisé",
 			168: "Taille trop importante",
@@ -252,10 +259,13 @@ apijs.core.i18n = function () {
 			188: "§% - à § ko/s",
 			191: "Interrompre",
 			192: "Êtes-vous sûr(e) ? [span]Oui[/span] - Non",
-			193: "Il semblerait qu'une erreur improbable vient de se produire... Veuillez réessayer.",
+			193: "Il semblerait qu'une erreur improbable vienne de se produire... Veuillez réessayer.",
 			194: "Une erreur est survenue lors de l'envoi.",
 			195: "Une erreur est survenue lors du traitement.",
 			196: "Nous vous invitons à [a §]réessayer[/a]."
+		},
+		frca: {
+			192: "Êtes-vous sûr(e)? [span]Oui[/span] - Non"
 		},
 		hu: {
 			103: "Mégsem",
@@ -289,11 +299,13 @@ apijs.core.i18n = function () {
 			109: "Scegli uno o più file",
 			124: "Operazione in corso...",
 			125: "Invio in corso...",
-			126: "Trattamento in corso...",
+			126: "Elaborazione in corso...",
+			127: "Trascina e rilascia qui i tuoi file",
 			132: "traccia video",
 			133: "traccia audio",
 			134: "sottotitoli",
 			135: "inattivo",
+			141: "primo/ultimo",
 			142: "precedente/successivo",
 			143: "riproduci/pausa",
 			144: "indietro/avanti",
@@ -305,10 +317,11 @@ apijs.core.i18n = function () {
 			150: "Esc",
 			161: "Tutti i file sono accettati.",
 			162: "Formato del file accettato: §.",
-			163: "Formati accettati: § et §.",
+			163: "Formati accettati: § e §.",
 			164: "Dimensione massima: § MB.",
+			165: "Dimensione massima per file: § MB.|Dimensione massima totale: § MB.",
 			167: "Formato non autorizzato",
-			168: "Dimensione troppo importante",
+			168: "Dimensione troppo grande",
 			169: "File vuoto",
 			181: "§% - § kB/s - § minuti rimanenti",
 			182: "§% - § kB/s - § minuto rimanente",
@@ -318,10 +331,10 @@ apijs.core.i18n = function () {
 			187: "§% - a § kB/s in § secondi",
 			188: "§% - a § kB/s",
 			191: "Interrompere",
-			192: "Sei sicuro? [span]Si[/span] - No",
+			192: "Sei sicuro(a)? [span]Sì[/span] - No",
 			193: "Sembra che un errore inaspettato si sia verificato... Riprova.",
 			194: "Un errore si è verificato durante l'invio.",
-			195: "Un errore si è verificato durante il trattamento.",
+			195: "Un errore si è verificato durante l'elaborazione.",
 			196: "Vi invitiamo a [a §]riprovare[/a]."
 		},
 		ja: {
@@ -396,16 +409,19 @@ apijs.core.i18n = function () {
 			106: "Anterior",
 			107: "Seguinte",
 			108: "Escolha um ficheiro",
-			124: "Operação em processo...",
-			125: "Envio em processo...",
-			126: "Tratamento em processo...",
+			109: "Escolha um ou mais ficheiros",
+			124: "Operação em curso...",
+			125: "Envio em curso...",
+			126: "Processamento em curso...",
+			127: "Arraste e largue aqui os seus ficheiros",
 			131: "vídeo",
 			132: "faixa de vídeo",
 			133: "faixa de áudio",
 			134: "legendas",
 			135: "não",
+			141: "primeiro/último",
 			142: "anterior/seguinte",
-			143: "reprodução/pausa",
+			143: "reproduzir/pausar",
 			144: "recuar/avançar",
 			145: "diminuir/aumentar volume",
 			146: "sem som",
@@ -413,19 +429,24 @@ apijs.core.i18n = function () {
 			148: "sair",
 			149: "Fim",
 			150: "Esc",
-			161: "Todos os ficheiros foram aceites.",
+			161: "Todos os ficheiros são aceites.",
 			162: "Formato do ficheiro aceite: §.",
 			163: "Formatos de ficheiro aceites: § e §.",
 			164: "Tamanho máximo: § MB.",
+			165: "Tamanho máximo por ficheiro: § MB.|Tamanho máximo total: § MB.",
+			167: "Formato não autorizado",
+			168: "Tamanho demasiado grande",
+			169: "Ficheiro vazio",
 			181: "§% - § kB/s - § minutos restantes",
-			182: "§% - § kB/s - § minuto restantes",
+			182: "§% - § kB/s - § minuto restante",
 			183: "§% - § kB/s - § segundos restantes",
-			185: "§% - § kB/s em § minutos",
-			186: "§% - § kB/s em § minuto",
-			187: "§% - § kB/s em § segundos",
-			188: "§% - § kB/s",
+			185: "§% - a § kB/s em § minutos",
+			186: "§% - a § kB/s em § minuto",
+			187: "§% - a § kB/s em § segundos",
+			188: "§% - a § kB/s",
+			191: "Interromper",
 			192: "Tem a certeza? [span]Sim[/span] - Não",
-			193: "Parece ter acontecido um erro imprevisto. Por favor, tente novamente.",
+			193: "Parece ter acontecido um erro imprevisto... Por favor, tente novamente.",
 			194: "Ocorreu um erro ao enviar.",
 			195: "Ocorreu um erro ao processar.",
 			196: "Convidamo-lo a [a §]tentar novamente[/a]."
@@ -433,19 +454,27 @@ apijs.core.i18n = function () {
 		ptbr: {
 			107: "Próximo",
 			108: "Escolher um arquivo",
+			109: "Escolher um ou mais arquivos",
 			124: "Operação em andamento...",
 			125: "Envio em andamento...",
-			126: "Tratamento em andamento...",
+			126: "Processamento em andamento...",
+			127: "Arraste e solte aqui seus arquivos",
 			132: "trilha de vídeo",
 			133: "trilha de áudio",
 			135: "desligado",
 			142: "anterior/próximo",
-			143: "reproduzir/pausar",
 			144: "retroceder/avançar",
 			146: "sem áudio",
 			147: "tela inteira",
 			148: "fechar",
-			149: "Final"
+			149: "Final",
+			161: "Todos os arquivos são aceitos.",
+			162: "Formato do arquivo aceito: §.",
+			163: "Formatos de arquivo aceitos: § e §.",
+			165: "Tamanho máximo por arquivo: § MB.|Tamanho máximo total: § MB.",
+			168: "Tamanho muito grande",
+			169: "Arquivo vazio",
+			192: "Tem certeza? [span]Sim[/span] - Não"
 		},
 		ro: {
 			103: "Anuleaza",
@@ -603,21 +632,31 @@ apijs.core.i18n = function () {
 	this.init = function () {
 
 		var value = apijs.config.lang, html = document.querySelector('html');
+		if (value.indexOf('auto') > -1)
+			value = html.getAttribute('xml:lang') || html.getAttribute('lang');
 
-		if (value.indexOf('auto') > -1) {
-			value = html.getAttribute('xml:lang') || html.getAttribute('lang'); // pt-BR fr-FR
-			if (typeof value == 'string') {
-				value = value.replace(/[-_]/g, '').toLowerCase();
-				value = value.slice(0, 4);      // ptbr frfr
-				if (!this.data.hasOwnProperty(value))
-					value = value.slice(0, 2); // pt   fr
-				if (this.data.hasOwnProperty(value))
-					apijs.config.lang = value;
+		value = (typeof value == 'string') ? this.findLang(value) : null;
+		apijs.config.lang = value ? value : 'en';
+	};
+
+	this.findLang = function (value) {
+
+		// pt-BR pt-Latn-BR => ptbr, es-419 => es419, fr-FR => fr
+		var parts = value.toLowerCase().split(/[-_]/), region, idx;
+
+		for (idx = 1; idx < parts.length; idx++) {
+			if ((parts[idx].length === 2) || /^\d{3}$/.test(parts[idx])) {
+				region = parts[idx];
+				break;
 			}
 		}
 
-		if (!this.data.hasOwnProperty(value))
-			apijs.config.lang = 'en';
+		if (region && this.data.hasOwnProperty(parts[0] + region))
+			return parts[0] + region;
+		if (this.data.hasOwnProperty(parts[0]))
+			return parts[0];
+
+		return null;
 	};
 
 
@@ -628,7 +667,7 @@ apijs.core.i18n = function () {
 		var lang = apijs.config.lang, idx = 1, translation = '';
 
 		// mot clef inexistant dans la langue configurée
-		// test avec la langue par défaut pour éventuellement continuer
+		// test avec la langue parente (ptbr/pt) puis avec l'anglais pour éventuellement continuer
 		if (typeof this.data[lang][word] != 'string') {
 			if ((lang.length > 3) && (typeof this.data[lang.slice(0, 2)][word] == 'string'))
 				lang = lang.slice(0, 2);
@@ -667,9 +706,8 @@ apijs.core.i18n = function () {
 				return true;
 			}
 
-			lang = lang.replace(/[-_]/g, '');
-
-			if (this.data.hasOwnProperty(lang)) {
+			lang = this.findLang(lang);
+			if (lang) {
 				apijs.config.lang = lang;
 				return true;
 			}

@@ -1,8 +1,8 @@
 /**
  * Created J/03/12/2009
- * Updated L/28/07/2025
+ * Updated D/01/11/2026
  *
- * Copyright 2008-2025 | Fabrice Creuzot (luigifab) <code~luigifab~fr>
+ * Copyright 2008-2027 | Fabrice Creuzot (luigifab) <code~luigifab~fr>
  * https://github.com/luigifab/apijs
  *
  * This program is free software, you can redistribute it or modify
@@ -17,7 +17,9 @@
  */
 
 if (!Array.prototype.has) {
-	Array.prototype.has = function (needle, key) {
+	// Object.defineProperty instead of Array.prototype.has = function
+	// not enumerable, so for...in loops do not see has
+	Object.defineProperty(Array.prototype, 'has', { value: function (needle, key) {
 		if (needle instanceof Array) {
 			for (key in needle) if (needle.hasOwnProperty(key)) {
 				if (this.has(needle[key]))
@@ -31,7 +33,7 @@ if (!Array.prototype.has) {
 			}
 		}
 		return false;
-	};
+	}, writable: true, configurable: true });
 }
 
 if (window.NodeList && !NodeList.prototype.forEach) {
@@ -46,7 +48,7 @@ var apijs = new (function () {
 
 	"use strict";
 	this.core = {};
-	this.version = 698;
+	this.version = 699;
 
 	this.config = {
 		lang: 'auto',
@@ -173,7 +175,7 @@ var apijs = new (function () {
 		else if (document.mozFullScreenElement)
 			document.mozCancelFullScreen();
 		else if (document.fullscreenElement)
-			document.cancelFullScreen();
+			document.exitFullscreen();
 		else if (elem.webkitRequestFullscreen)
 			elem.webkitRequestFullscreen();
 		else if (elem.requestFullscreen)

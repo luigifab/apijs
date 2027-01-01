@@ -1,8 +1,8 @@
 /**
  * Created V/01/01/2021
- * Updated S/02/07/2022
+ * Updated M/08/12/2026
  *
- * Copyright 2008-2025 | Fabrice Creuzot (luigifab) <code~luigifab~fr>
+ * Copyright 2008-2027 | Fabrice Creuzot (luigifab) <code~luigifab~fr>
  * https://github.com/luigifab/apijs
  *
  * This program is free software, you can redistribute it or modify
@@ -19,16 +19,13 @@
 /* &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& player &&& */
 div.apijsvideoplayer { background-color:black; }
 div.apijsvideoplayer.fullscreen { margin:0 !important; padding:0 !important; height:100vh !important; }
+div.apijsvideoplayer.fullscreen .nofullscreen { display:none !important; }
 div.apijsvideoplayer.fullscreen.playing video { cursor:none !important; }
 
-div.apijsvideoplayer.fullscreen .nofullscreen { display:none !important; }
-
 div.apijsvideoplayer.playing.fullscreen .nofullplaying,
-div.apijsvideoplayer.fullscreen.playing .noplaying,
 div.apijsvideoplayer.playing .noplaying { transition:opacity 0.5s; opacity:0; }
 
 div.apijsvideoplayer.playing.fullscreen .nofullplaying:hover,
-div.apijsvideoplayer.fullscreen.playing .noplaying:hover,
 div.apijsvideoplayer.playing .noplaying:hover { opacity:1 !important; }
 
 div.apijsvideoplayer.tiny label { position:initial; }

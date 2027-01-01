@@ -1,8 +1,8 @@
 /**
  * Created D/12/04/2009
- * Updated D/03/12/2023
+ * Updated D/13/12/2026
  *
- * Copyright 2008-2025 | Fabrice Creuzot (luigifab) <code~luigifab~fr>
+ * Copyright 2008-2027 | Fabrice Creuzot (luigifab) <code~luigifab~fr>
  * https://github.com/luigifab/apijs
  *
  * This program is free software, you can redistribute it or modify
@@ -216,7 +216,7 @@ apijs.core.dialog = function () {
 	};
 
 
-	// GESTION DES CLASSES CSS (public sauf update private, return this sauf has return true)
+	// GESTION DES CLASSES CSS (public sauf update private / return this sauf has return boolean)
 
 	this.update = function () {
 
@@ -276,12 +276,6 @@ apijs.core.dialog = function () {
 	// GESTION DES INTERACTIONS (private sauf actionClose)
 
 	this.actionClose = function (ev) {
-
-		// \\ au lieu de \ sinon Bad or unnecessary escaping
-		if (apijs.config.slideshow.anchor && (typeof history.pushState == 'function')) {
-			if (new RegExp('#(' + apijs.config.slideshow.ids + '[\-\\.]\\d+[\-\\.]\\d+)').test(self.location.href))
-				history.pushState({}, '', self.location.href.slice(0, self.location.href.indexOf('#')));
-		}
 
 		if (typeof ev == 'object') {
 			if ((ev.target.getAttribute('id') === 'apijsDialog') && !apijs.dialog.has('photo', 'video', 'progress', 'waiting', 'lock'))
@@ -356,7 +350,7 @@ apijs.core.dialog = function () {
 			}
 		}
 
-		// empèche le défilement
+		// empêche le défilement
 		ev.preventDefault();
 		ev.stopPropagation();
 	};
@@ -371,7 +365,7 @@ apijs.core.dialog = function () {
 		// ev.wheelDelta < 0 si vers le bas avec Chromium/Opera/Edge...
 		brk = (ev.detail > 0) || (ev.wheelDelta < 0); // true si vers le bas
 
-		// empèche le défilement (elem = iframe document)
+		// empêche le défilement (elem = iframe document)
 		if (
 			(brk && ((elem.defaultView.innerHeight + elem.defaultView.scrollY) >= (elem.body.offsetHeight - 1))) ||
 			(!brk && (elem.defaultView.scrollY <= 0))
@@ -385,7 +379,7 @@ apijs.core.dialog = function () {
 
 		var that = apijs.dialog, elem = that.media, time;
 
-		// dialogues d'attente et de progresssion ou tout autre dialogue verrouillé
+		// dialogues d'attente et de progression ou tout autre dialogue verrouillé
 		// ctrl + q | ctrl + w | ctrl + r | ctrl + f4 | ctrl + f5 // alt + f4 // échap | f5
 		if (that.has('progress', 'waiting', 'lock')) {
 
@@ -501,7 +495,7 @@ apijs.core.dialog = function () {
 		// espace | page haut | page bas | fin | début | haut | bas
 		if ([32, 33, 34, 35, 36, 38, 40].has(ev.keyCode)) {
 
-			// empèche le défilement
+			// empêche le défilement
 			if (!ev.target || (!['INPUT','TEXTAREA','OPTION','SELECT'].has(ev.target.nodeName) && !ev.target.classList.contains('scrollable'))) {
 				ev.preventDefault();
 				ev.stopPropagation();
@@ -517,7 +511,7 @@ apijs.core.dialog = function () {
 		apijs.dialog[res ? 'add' : 'remove']('fullscreen');
 	};
 
-	this.onIframeLoad = function (elem) { // todo
+	this.onIframeLoad = function (elem) { // @todo
 
 		elem.removeAttribute('class');
 		apijs.dialog.remove('loading');
@@ -528,7 +522,7 @@ apijs.core.dialog = function () {
 		elem.contentWindow.addEventListener('touchmove', window.parent.apijs.dialog.onScrollIframe, { passive: false });
 	};
 
-	this.onMediaLoad = function (ev) { // todo
+	this.onMediaLoad = function (ev) { // @todo
 
 		var that = apijs.dialog, media = that.media, src, elem, elems;
 		if (ev && ev.target) {
@@ -571,10 +565,10 @@ apijs.core.dialog = function () {
 			apijs.slideshow.actionNext();
 	};
 
-	this.actionConfirm = function () { // todo
+	this.actionConfirm = function () { // @todo
 
 		// vérifie le dialogue d'options
-		// arrêt du traitement si c'est pas bon
+		// arrêt du traitement si ce n'est pas bon
 		if (this.has('options')) {
 			if (this.callback(false, this.args) !== true)
 				return false;
@@ -603,7 +597,7 @@ apijs.core.dialog = function () {
 
 	// GESTION DES CONTENEURS (private return this|boolean)
 
-	this.init = function (type, icon, isLocked) { // todo
+	this.init = function (type, icon, isLocked) { // @todo
 
 		isLocked = (isLocked === true);
 		if (typeof icon == 'string') {
@@ -622,7 +616,7 @@ apijs.core.dialog = function () {
 		this.klass.push('start');
 		this.klass.push(type);
 
-		if (self.matchMedia('prefers-reduced-motion:reduce').matches)
+		if (self.matchMedia('(prefers-reduced-motion: reduce)').matches)
 			this.klass.push('reduce');
 
 		if (typeof icon == 'string')
@@ -641,12 +635,16 @@ apijs.core.dialog = function () {
 
 		// restriction de la navigation
 		if (apijs.config.dialog.restrictNavigation)
-			document.querySelectorAll(this.ti).forEach(function (elem) { elem.setAttribute('tabindex', '-1'); });
+			document.querySelectorAll(this.ti).forEach(function (elem) {
+				if (elem.hasAttribute('tabindex'))
+					elem.setAttribute('data-tabindex', elem.getAttribute('tabindex'));
+				elem.setAttribute('tabindex', '-1');
+			});
 
 		return this;
 	};
 
-	this.show = function (focus) { // todo
+	this.show = function (focus) { // @todo
 
 		// design
 		this.onResizeBrowser();
@@ -704,11 +702,17 @@ apijs.core.dialog = function () {
 		return true;
 	};
 
-	this.clear = function (isAll) { // todo
+	this.clear = function (isAll) { // @todo
 
 		if (isAll && this.xhr) {
 			this.callback = null; // très important
 			this.xhr.abort();
+		}
+
+		// \\ au lieu de \ sinon Bad or unnecessary escaping
+		if (isAll && apijs.config.slideshow.anchor && (typeof history.pushState == 'function')) {
+			if (new RegExp('#(' + apijs.config.slideshow.ids + '[-\\.]\\d+[-\\.]\\d+)').test(self.location.href))
+				history.pushState({}, '', self.location.href.slice(0, self.location.href.indexOf('#')));
 		}
 
 		if (this.hammer) { // (depuis htmlBtnNavigation)
@@ -726,7 +730,15 @@ apijs.core.dialog = function () {
 
 		// restriction de la navigation (depuis initDialog)
 		if (apijs.config.dialog.restrictNavigation)
-			document.querySelectorAll(this.ti).forEach(function (elem) { elem.removeAttribute('tabindex'); });
+			document.querySelectorAll(this.ti).forEach(function (elem) {
+				if (elem.hasAttribute('data-tabindex')) {
+					elem.setAttribute('tabindex', elem.getAttribute('data-tabindex'));
+					elem.removeAttribute('data-tabindex');
+				}
+				else {
+					elem.removeAttribute('tabindex');
+				}
+			});
 
 		// fermeture des popups au clic (depuis showDialog)
 		if (apijs.config.dialog.closeOnClick)

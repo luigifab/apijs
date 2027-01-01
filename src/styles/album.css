@@ -2,7 +2,7 @@
  * Created V/08/05/2009
  * Updated J/12/09/2019
  *
- * Copyright 2008-2025 | Fabrice Creuzot (luigifab) <code~luigifab~fr>
+ * Copyright 2008-2027 | Fabrice Creuzot (luigifab) <code~luigifab~fr>
  * https://github.com/luigifab/apijs
  *
  * This program is free software, you can redistribute it or modify
@@ -16,7 +16,7 @@
  * GNU General Public License (GPL) for more details.
  */
 
-/* &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& conteneurs &&& */
+/* &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& containers &&& */
 div.gallery img, div.album img {
 	display:block; margin:auto; overflow:hidden;
 	color:transparent; background-color:#EFEFEF; transition:background-color 0.3s;

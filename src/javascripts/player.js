@@ -1,8 +1,8 @@
 /**
  * Created D/11/01/2015
- * Updated D/03/12/2023
+ * Updated D/13/12/2026
  *
- * Copyright 2008-2025 | Fabrice Creuzot (luigifab) <code~luigifab~fr>
+ * Copyright 2008-2027 | Fabrice Creuzot (luigifab) <code~luigifab~fr>
  * https://github.com/luigifab/apijs
  *
  * This program is free software, you can redistribute it or modify
@@ -19,108 +19,114 @@
 apijs.core.player = function (video, url) {
 
 	"use strict";
-	this.video   = video;
+	this.video   = video; // @deprecated compatibility 6.9.8-
 	this.stalled = false;
 	this.subload = false;
 
 
 	// GÉNÉRATION DES ÉLÉMENTS (private return this|void|domelement)
 
-	this.autoRun = function (video, url) { // todo
+	this.autoRun = function (v, link) { // @todo
 
-		video.removeAttribute('src');
-		video.removeAttribute('data-src');
-		video.removeAttribute('controls');
-		video.classList.add('apijsplayer');
+		if (apijs.config.debug)
+			window.apijsCurrentVideo = v;
 
-		// @see https://developer.mozilla.org/fr/docs/Web/Guide/DOM/Events/evenement_medias
-		video.onloadedmetadata = function (ev) {
+		v.removeAttribute('src');
+		v.removeAttribute('data-src');
+		v.removeAttribute('controls');
+		v.classList.add('apijsplayer');
+
+		// @see https://developer.mozilla.org/docs/Web/API/HTMLMediaElement
+		v.onloadedmetadata = function (ev) {
 			this.stalled = false;
 			this.onTimeupdate(ev);
-			this.onProgress(ev);
+			this.onProgress();
 			this.onVideotrack();
 			this.onAudiotrack();
 		}.bind(this);
-		video.onstalled = function (ev) {
+		v.onstalled = function (ev) {
 			this.stalled = true;
 			this.onWaiting(ev);
+			this.onProgress();
 		}.bind(this);
-		video.onplaying        = this.onPlay.bind(this);
-		video.onpause          = this.onPlay.bind(this);
-		video.onended          = this.onPlay.bind(this);
-		video.onprogress       = this.onProgress.bind(this);
-		video.ontimeupdate     = this.onTimeupdate.bind(this);
-		video.onseeking        = this.onTimeupdate.bind(this);
-		video.onseeked         = this.onWaiting.bind(this);
-		video.onwaiting        = this.onWaiting.bind(this);
-		video.onloadstart      = this.onWaiting.bind(this);
-		video.oncanplay        = this.onWaiting.bind(this);
-		video.onclick          = this.actionPlay.bind(this);
-		video.onvolumechange   = this.actionVolume.bind(this);
-		video.ondurationchange = apijs.dialog.onMediaLoad;
-		video.onerror          = apijs.dialog.onMediaLoad;
+		v.onplaying        = this.onPlay.bind(this);
+		v.onpause          = this.onPlay.bind(this);
+		v.onended          = this.onPlay.bind(this);
+		v.onprogress       = this.onProgress.bind(this);
+		v.ontimeupdate     = this.onTimeupdate.bind(this);
+		v.onseeking        = this.onTimeupdate.bind(this);
+		v.onseeked         = this.onWaiting.bind(this);
+		v.onwaiting        = this.onWaiting.bind(this);
+		v.onloadstart      = this.onWaiting.bind(this);
+		v.oncanplay        = this.onWaiting.bind(this);
+		v.onclick          = this.actionPlay.bind(this);
+		v.onvolumechange   = this.actionVolume.bind(this);
+		v.ondurationchange = apijs.dialog.onMediaLoad;
+		v.onerror          = apijs.dialog.onMediaLoad;
 
 		// ajoute les contrôles
-		video.parentNode.appendChild(this.htmlSvgPlayer());
+		v.parentNode.appendChild(this.htmlSvgPlayer());
 
 		// charge les sources
-		if (url.indexOf('m3u') < 0) {
-			video.appendChild(this.htmlSource(url));
-			return this;
+		// fichier vidéo ou fichier m3u
+		if (link.indexOf('m3u') < 0) {
+			v.appendChild(this.htmlSource(link));
 		}
-
-		var xhr = new XMLHttpRequest();
-		xhr.open('GET', url, true);
-		xhr.onreadystatechange = function () {
-			if (xhr.readyState === 4) {
-				self.dispatchEvent(new CustomEvent('apijsajaxresponse', { detail: { from: 'apijsplayer.init', xhr: xhr } }));
-				if (!video || (video.childNodes.length > 0)) {
-					xhr.abort();
-				}
-				else if ([0, 200].has(xhr.status)) {
-
-					var url, txt = 0, nbv = 0, nbt = 0, data = xhr.responseText.trim().split("\n");
-					while (typeof (url = data.shift()) == 'string') {
-
-						// #APIJS#attr|name|value
-						if (url.indexOf('#APIJS#attr') === 0) {
-							txt = url.split('|');
-							video.setAttribute(txt[1], txt[2]);
-						}
-						// #APIJS#track|kind|label|srclang|src
-						else if (url.indexOf('#APIJS#track|subtitles') === 0) {
-							txt = url.split('|');
-							this.html('.tracks.texttrack select').appendChild(this.htmlOption(nbt++, txt[3] + ' - ' + txt[2]));
-							video.appendChild(this.htmlTrack(txt));
-						}
-						// #EXTINF: Text
-						else if (url.indexOf('#EXTINF') === 0) {
-							txt = url.replace(/#EXTINF:\d+,/, '');
-						}
-						// http
-						else if ((url.length > 5) && (url[0] !== '#')) {
-							this.html('.tracks.video select').appendChild(this.htmlOption(nbv++, (typeof txt == 'string') ? txt : nbv));
-							video.appendChild(this.htmlSource(url));
-						}
+		else {
+			var xhr = new XMLHttpRequest();
+			xhr.open('GET', link, true);
+			xhr.onreadystatechange = function () {
+				if (xhr.readyState === 4) {
+					self.dispatchEvent(new CustomEvent('apijsajaxresponse', { detail: { from: 'apijsplayer.init', xhr: xhr } }));
+					if (!v || (v.childNodes.length > 0)) {
+						xhr.abort();
 					}
+					else if ([0, 200].has(xhr.status)) {
 
-					this.updateSelect('video', nbv);
-					if (typeof video.textTracks == 'object')
-						this.updateSelect('texttrack', video.textTracks.length || nbt);
+						var lnk, txt = 0, nbv = 0, nbt = 0, data = xhr.responseText.trim().split("\n");
+						while (typeof (lnk = data.shift()) == 'string') {
+
+							// #APIJS#attr|name|value
+							if (lnk.indexOf('#APIJS#attr') === 0) {
+								txt = lnk.split('|');
+								v.setAttribute(txt[1], txt[2]);
+							}
+							// #APIJS#track|kind|label|srclang|src
+							else if (lnk.indexOf('#APIJS#track|subtitles') === 0) {
+								txt = lnk.split('|');
+								this.html('.tracks.texttrack select').appendChild(this.htmlOption(nbt++, txt[3] + ' - ' + txt[2]));
+								v.appendChild(this.htmlTrack(txt));
+							}
+							// #EXTINF: Text
+							else if (lnk.indexOf('#EXTINF') === 0) {
+								txt = lnk.replace(/^#EXTINF:[^,]*,/, '');
+							}
+							// http
+							else if ((lnk.length > 5) && (lnk[0] !== '#')) {
+								this.html('.tracks.video select').appendChild(this.htmlOption(nbv++, (typeof txt == 'string') ? txt : nbv));
+								v.appendChild(this.htmlSource(lnk));
+								txt = 0;
+							}
+						}
+
+						this.updateSelect('video', nbv);
+						if (typeof v.textTracks == 'object')
+							this.updateSelect('texttrack', v.textTracks.length || nbt);
+					}
+					else {
+						apijs.dialog.onMediaLoad({ type: 'error' });
+					}
 				}
-				else {
-					apijs.dialog.onMediaLoad({ type: 'error' });
-				}
-			}
-		}.bind(this);
-		xhr.send();
+			}.bind(this);
+			xhr.send();
+		}
 
 		return this;
 	};
 
 	this.updateSelect = function (css, total) {
 
-		// s'il y une seule option on affiche pas, sauf pour les sous titres
+		// s'il n'y a qu'une seule option, on n'affiche pas, sauf pour les sous-titres
 		var adjust = (css === 'texttrack') ? 1 : 0;
 		if (total > adjust) {
 			this.html('.tracks.' + css).removeAttribute('style');
@@ -134,7 +140,7 @@ apijs.core.player = function (video, url) {
 	};
 
 	this.html = function (selector) {
-		return this.video.parentNode.querySelector(selector);
+		return video.parentNode.querySelector(selector);
 	};
 
 
@@ -142,12 +148,12 @@ apijs.core.player = function (video, url) {
 
 	this.onVideotrack = function () {
 
-		var tracks = this.video.videoTracks, select = this.html('.tracks.videotrack select'), lang = apijs.config.lang, auto = -1, idx;
+		var tracks = video.videoTracks, select = this.html('.tracks.videotrack select'), lang = apijs.config.lang, auto = -1, idx;
 
 		if (typeof tracks == 'object') {
 
 			// si la vidéo contient plusieurs pistes vidéo
-			// @see https://developer.mozilla.org/en-US/docs/Web/API/VideoTrack
+			// @see https://developer.mozilla.org/docs/Web/API/VideoTrack
 			if (tracks.length > 1) {
 				for (idx = 0; idx < tracks.length; idx++) {
 					if (tracks[idx].language && (tracks[idx].language.toLowerCase().replace(/[-_]/g, '').indexOf(lang) == 0))
@@ -166,12 +172,12 @@ apijs.core.player = function (video, url) {
 
 	this.onAudiotrack = function () {
 
-		var tracks = this.video.audioTracks, select = this.html('.tracks.audiotrack select'), lang = apijs.config.lang, auto = -1, idx;
+		var tracks = video.audioTracks, select = this.html('.tracks.audiotrack select'), lang = apijs.config.lang, auto = -1, idx;
 
 		if (typeof tracks == 'object') {
 
 			// si la vidéo contient plusieurs pistes audio
-			// @see https://developer.mozilla.org/en-US/docs/Web/API/AudioTrack
+			// @see https://developer.mozilla.org/docs/Web/API/AudioTrack
 			if (tracks.length > 1) {
 				for (idx = 0; idx < tracks.length; idx++) {
 					if (tracks[idx].language && (tracks[idx].language.toLowerCase().replace(/[-_]/g, '').indexOf(lang) == 0))
@@ -190,7 +196,7 @@ apijs.core.player = function (video, url) {
 
 	this.onTimeupdate = function (ev) {
 
-		var time = this.video.currentTime, duration = this.video.duration, text = '--:--', hh, mm, ss;
+		var time = video.currentTime, duration = video.duration, text = '--:--', hh, mm, ss;
 
 		if (!isNaN(time) && (duration !== Infinity) && !isNaN(duration)) {
 
@@ -216,6 +222,7 @@ apijs.core.player = function (video, url) {
 		}
 
 		this.html('span.time').textContent = text;
+		this.onProgress(); // @todo
 
 		// loader stalled sauf par les tracks
 		if (this.stalled && !this.subload) {
@@ -226,7 +233,7 @@ apijs.core.player = function (video, url) {
 
 	this.onProgress = function () {
 
-		var video = this.video, elem = this.html('svg.bar'), idx = video.buffered.length, width, buffer;
+		var elem = this.html('svg.bar'), idx = video.buffered.length, width, buffer;
 
 		if ((idx > 0) && (video.duration !== Infinity) && !isNaN(video.duration)) {
 
@@ -247,31 +254,29 @@ apijs.core.player = function (video, url) {
 		}
 	};
 
-	this.onPlay = function () { // todo
+	this.onPlay = function () {
 
 		// NETWORK_IDLE, NETWORK_LOADING
-		if ([1,2].has(this.video.networkState)) {
+		if ([1,2].has(video.networkState)) {
 
-			if (this.video.paused) {
+			if (video.paused) {
 				this.html('span.play').textContent = '\uE810';
-				// via un dialogue ou en direct
 				if (apijs.dialog.t1)
 					apijs.dialog.remove('playing');
 				else
-					this.video.parentNode.classList.remove('playing');
+					video.parentNode.classList.remove('playing');
 			}
 			else {
 				this.html('span.play').textContent = '\uE811';
-				// via un dialogue ou en direct
 				if (apijs.dialog.t1)
 					apijs.dialog.add('playing');
 				else
-					this.video.parentNode.classList.add('playing');
+					video.parentNode.classList.add('playing');
 			}
 		}
 	};
 
-	this.onWaiting = function (ev) { // todo
+	this.onWaiting = function (ev) { // @todo
 		apijs.log('player:video:onWaiting:' + ev.type + '  stalled:' + this.stalled + '/subload:' + this.subload);
 		apijs.dialog[['loadstart', 'waiting', 'seeking', 'stalled'].has(ev.type) ? 'add' : 'remove']('loading');
 	};
@@ -280,8 +285,6 @@ apijs.core.player = function (video, url) {
 	// GESTION DES INTERACTIONS (private return void)
 
 	this.actionPlay = function () {
-
-		var video = this.video;
 
 		// ignore le clic du swipe en mode slideshow
 		if (apijs.dialog.swipe)
@@ -298,7 +301,7 @@ apijs.core.player = function (video, url) {
 
 	this.actionVolume = function (ev) {
 
-		var video = this.video, elem = this.html('svg.vol'), width = elem.offsetWidth, value = 0;
+		var elem = this.html('svg.vol'), width = elem.offsetWidth, value = 0;
 
 		// NETWORK_IDLE, NETWORK_LOADING
 		if ([1,2].has(video.networkState)) {
@@ -324,7 +327,7 @@ apijs.core.player = function (video, url) {
 
 	this.actionPosition = function (ev) {
 
-		var video = this.video, elem = this.html('svg.bar'), width = elem.offsetWidth, value = 0;
+		var elem = this.html('svg.bar'), width = elem.offsetWidth, value = 0;
 
 		// NETWORK_IDLE, NETWORK_LOADING
 		if (([1,2].has(video.networkState)) && (video.duration !== Infinity) && !isNaN(video.duration) && (typeof ev == 'object')) {
@@ -344,13 +347,13 @@ apijs.core.player = function (video, url) {
 
 	this.actionVideotrack = function (ev) {
 
-		var tracks = this.video.videoTracks, value = (typeof ev == 'object') ? ev.target.value : ev, idx;
+		var tracks = video.videoTracks, value = (typeof ev == 'object') ? ev.target.value : ev, idx;
 
 		// NETWORK_IDLE, NETWORK_LOADING
-		if ([1,2].has(this.video.networkState)) {
+		if ([1,2].has(video.networkState)) {
 
 			for (idx = 0; idx < tracks.length; idx++)
-				tracks[idx].enabled = (idx == value);
+				tracks[idx].selected = (idx == value);
 
 			video.currentTime -= 1;
 		}
@@ -361,10 +364,10 @@ apijs.core.player = function (video, url) {
 
 	this.actionAudiotrack = function (ev) {
 
-		var tracks = this.video.audioTracks, value = (typeof ev == 'object') ? ev.target.value : ev, idx;
+		var tracks = video.audioTracks, value = (typeof ev == 'object') ? ev.target.value : ev, idx;
 
 		// NETWORK_IDLE, NETWORK_LOADING
-		if ([1,2].has(this.video.networkState)) {
+		if ([1,2].has(video.networkState)) {
 
 			for (idx = 0; idx < tracks.length; idx++)
 				tracks[idx].enabled = (idx == value);
@@ -378,10 +381,10 @@ apijs.core.player = function (video, url) {
 
 	this.actionTexttrack = function (ev) {
 
-		var tracks = this.video.textTracks, value = (typeof ev == 'object') ? ev.target.value : ev, idx;
+		var tracks = video.textTracks, value = (typeof ev == 'object') ? ev.target.value : ev, idx;
 
 		// NETWORK_IDLE, NETWORK_LOADING
-		if ([1,2].has(this.video.networkState)) {
+		if ([1,2].has(video.networkState)) {
 
 			for (idx = 0; idx < tracks.length; idx++)
 				tracks[idx].mode = (idx == value) ? 'showing' : 'hidden';
@@ -402,7 +405,7 @@ apijs.core.player = function (video, url) {
 		this.updateSelect('videotrack', 0);
 		this.updateSelect('audiotrack', 0);
 
-		this.video.src = this.video.querySelectorAll('source')[(typeof ev == 'object') ? ev.target.value : ev].src;
+		video.src = video.querySelectorAll('source')[(typeof ev == 'object') ? ev.target.value : ev].src;
 		if (typeof ev == 'object')
 			ev.target.blur();
 	};
@@ -411,8 +414,8 @@ apijs.core.player = function (video, url) {
 
 		// en direct
 		var res = document.fullscreenElement || document.mozFullScreenElement || document.webkitFullscreenElement;
-		this.video.parentNode.classList[res ? 'add' : 'remove']('fullscreen');
-	},
+		video.parentNode.classList[res ? 'add' : 'remove']('fullscreen');
+	};
 
 
 	// GÉNÉRATION DES ÉLÉMENTS (private return domelement)
@@ -420,7 +423,7 @@ apijs.core.player = function (video, url) {
 	this.htmlSvgPlayer = function () {
 
 		var d, c, b, a = document.createElement('div');
-		a.setAttribute('class', 'apijsplayer noplaying');
+		a.setAttribute('class', 'apijsplayer nofullplaying');
 
 			b = document.createElement('span');
 			b.setAttribute('class', 'btn play fnt');
@@ -542,7 +545,7 @@ apijs.core.player = function (video, url) {
 			b.setAttribute('class', 'btn full fnt');
 			b.appendChild(document.createTextNode('\uE80F'));
 			b.onclick = function () {
-				// via un dialogue ou en direct
+				// @todo removeEventListener
 				if (apijs.dialog.t1) {
 					apijs.requestFullscreen(apijs.dialog.t1);
 				}
@@ -553,7 +556,7 @@ apijs.core.player = function (video, url) {
 						document.addEventListener('fullscreenchange', this.actionFullscreen.bind(this));
 					else if (document.mozFullScreenEnabled)
 						document.addEventListener('mozfullscreenchange', this.actionFullscreen.bind(this));
-					apijs.requestFullscreen(this.video.parentNode);
+					apijs.requestFullscreen(video.parentNode);
 				}
 
 			}.bind(this);
@@ -563,7 +566,7 @@ apijs.core.player = function (video, url) {
 		return a;
 	};
 
-	this.htmlTrack = function (data) { // todo
+	this.htmlTrack = function (data) { // @todo
 
 		var a = document.createElement('track');
 		a.setAttribute('kind', data[1]);

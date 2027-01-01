@@ -1,8 +1,8 @@
 /**
  * Created J/13/05/2010
- * Updated S/04/11/2023
+ * Updated D/13/12/2026
  *
- * Copyright 2008-2025 | Fabrice Creuzot (luigifab) <code~luigifab~fr>
+ * Copyright 2008-2027 | Fabrice Creuzot (luigifab) <code~luigifab~fr>
  * https://github.com/luigifab/apijs
  *
  * This program is free software, you can redistribute it or modify
@@ -26,7 +26,7 @@ apijs.core.slideshow = function () {
 
 	this.init = function () {
 
-		var i, j, elem, ids = apijs.config.slideshow.ids, hoverload = false;
+		var i, j, elem, ids = apijs.config.slideshow.ids, hoverload;
 
 		for (i = 0; elem = apijs.html(ids + '.' + i, true); i++) {
 
@@ -48,7 +48,7 @@ apijs.core.slideshow = function () {
 	this.onPopState = function () {
 
 		// \\ au lieu de \ sinon Bad or unnecessary escaping
-		if (new RegExp('#(' + apijs.config.slideshow.ids + '[\-\\.]\\d+[\-\\.]\\d+)').test(self.location.href)) {
+		if (new RegExp('#(' + apijs.config.slideshow.ids + '[-\\.]\\d+[-\\.]\\d+)').test(self.location.href)) {
 			var id = RegExp.$1.replace(/-/g, '.');
 			if (apijs.html(id, true) && !apijs.dialog.has('slideshow')) // Chrome 31 et Opera 19 passent 2 fois sans le !has
 				apijs.slideshow.show(id, false);
@@ -58,7 +58,7 @@ apijs.core.slideshow = function () {
 		}
 	};
 
-	this.show = function (ev, push) { // todo
+	this.show = function (ev, push) { // @todo
 
 		var source, show = false, media = {}, src, srcset, total, hash;
 
@@ -91,7 +91,7 @@ apijs.core.slideshow = function () {
 		// SI SOURCE N'EST PAS L'IMAGE PRINCIPALE DU MODE GALLERY
 		// marque la source avec la class current
 		// prend soin de supprimer les anciennes class current
-		// v5.1 soit sur le lien (avant sur l'image elle même), soit sur le dl
+		// v5.1 soit sur le lien (avant sur l'image elle-même), soit sur le dl
 		if (media.number !== 99999) {
 
 			var links = apijs.html(media.prefix, true).querySelectorAll('a[id][type]'),
@@ -111,7 +111,7 @@ apijs.core.slideshow = function () {
 		// recherche des informations du média (3/4, [number]|config)
 		// réaffecte la source sur la miniature et non sur l'image principale SI SOURCE = IMAGE PRINCIPALE
 		// réaffecte le numéro du média sur la miniature et non sur l'image principale SI SOURCE = IMAGE PRINCIPALE
-		// supprime l'adresse de l'image principale de la configuration du média (media.config = url|name|date|legend)
+		// supprime l'adresse de l'image principale de la configuration du média (media.config = 0:url|1:name|2:date|3:legend)
 		// met à jour l'image principale SAUF SI SOURCE = IMAGE PRINCIPALE (puisque tout est déjà correct)
 		if (media.gallery) {
 
@@ -124,6 +124,7 @@ apijs.core.slideshow = function () {
 			}
 
 			media.config = source.querySelector('input').getAttribute('value').split('|');
+			media.config = media.config.slice(0, 3).concat(media.config.slice(3).join('|'));
 
 			src = media.config.shift();
 			if (src.indexOf(';') > 0) {
@@ -143,10 +144,11 @@ apijs.core.slideshow = function () {
 		else {
 			show = true;
 			media.config = source.querySelector('input').getAttribute('value').split('|');
+			media.config = media.config.slice(0, 2).concat(media.config.slice(2).join('|'));
 		}
 
 		// recherche des informations du média (4/4, url|type|styles)
-		// défini le type de dialogue à partir du mimetype du lien de la source si cela est possible
+		// définit le type de dialogue à partir du mimetype du lien de la source si cela est possible
 		media.url    = source.getAttribute('href');
 		media.type   = source.getAttribute('type').substring(0, 5).replace('image', 'dialogPhoto').replace('video', 'dialogVideo').replace('audio', 'dialogVideo');
 		media.type   = (media.type.indexOf('dialog') === 0) ? media.type : 'dialogPhoto';
@@ -195,7 +197,7 @@ apijs.core.slideshow = function () {
 
 	this.actionFirst = function () {
 
-		if (this.current && (this.current.number > 0) && (this.current.number <= this.current.total))
+		if (this.current && (this.current.number > 0))
 			return this.show(this.current.first);
 
 		return false;
@@ -203,7 +205,7 @@ apijs.core.slideshow = function () {
 
 	this.actionPrev = function () {
 
-		if (this.current && this.current.prev && (this.current.number > 0))
+		if (this.current && this.current.prev)
 			return this.show(this.current.prev);
 
 		return false;
@@ -211,7 +213,7 @@ apijs.core.slideshow = function () {
 
 	this.actionNext = function () {
 
-		if (this.current && this.current.next && (this.current.number < this.current.total))
+		if (this.current && this.current.next)
 			return this.show(this.current.next);
 
 		return false;
@@ -219,7 +221,7 @@ apijs.core.slideshow = function () {
 
 	this.actionLast = function () {
 
-		if (this.current && (this.current.number >= 0) && (this.current.number < this.current.total))
+		if (this.current && (this.current.number < this.current.total))
 			return this.show(this.current.last);
 
 		return false;

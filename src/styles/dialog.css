@@ -1,8 +1,8 @@
 /**
  * Created V/08/05/2009
- * Updated V/02/05/2025
+ * Updated D/20/12/2026
  *
- * Copyright 2008-2025 | Fabrice Creuzot (luigifab) <code~luigifab~fr>
+ * Copyright 2008-2027 | Fabrice Creuzot (luigifab) <code~luigifab~fr>
  * https://github.com/luigifab/apijs
  *
  * This program is free software, you can redistribute it or modify
@@ -16,7 +16,7 @@
  * GNU General Public License (GPL) for more details.
  */
 
-/* &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& conteneurs &&& */
+/* &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& containers &&& */
 div[id="apijsDialog"] * { margin:0; padding:0; }
 
 #apijsDialog {
@@ -52,7 +52,7 @@ div[id="apijsDialog"] * { margin:0; padding:0; }
 #apijsBox.mobile:not(.photo):not(.video) { position:absolute; top:1.5em; right:0.5em; left:0.5em; width:auto; min-height:inherit; }
 #apijsBox.tiny div.navigation button { padding:0 1em; }
 
-/* &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& glisser/déposer &&& */
+/* &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& drag and drop &&& */
 #apijsDialog.drag:before {
 	position:absolute; top:1em; right:1em; bottom:1em; left:1em; content:"";
 	border: 2px dashed white;
@@ -60,7 +60,7 @@ div[id="apijsDialog"] * { margin:0; padding:0; }
 
 #apijsDialog p.drag { position:absolute; right:0; bottom:0; margin:1.5em; font-size:1.3em; color:white; }
 
-/* &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& texte &&& */
+/* &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& text &&& */
 #apijsBox div.bbcode { user-select:text; -moz-user-select:text; -ms-user-select:text; -webkit-user-select:text; }
 
 #apijsBox h1  { margin:0.15em 0 0.7em; height:32px; line-height:32px; font-size:1.49em; font-weight:700; }
@@ -71,14 +71,13 @@ div[id="apijsDialog"] * { margin:0; padding:0; }
 #apijsBox iframe { display:block; width:100%; border:0; }
 #apijsBox iframe.loading { pointer-events:none; }
 
-#apijsBox.progress p.anim:before {
-	content:attr(data-old);
-	-webkit-animation:apijsReplace 1s linear 2s forwards; animation:apijsReplace 1s linear 2s forwards;
+#apijsBox.progress p.anim {
+	-webkit-animation:apijsReplace linear 2s forwards; animation:apijsReplace linear 2s forwards;
 }
 
 #apijsBox.progress span.info { position:absolute; right:1em; bottom:0.8em; }
 
-/* &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& barre de progression &&& */
+/* &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& progress bar &&& */
 #apijsBox.progress svg {
 	position:relative; display:block; margin:18px auto; width:80%; height:20px; overflow:hidden;
 	outline:1px solid #333; background-color:#AAA;
@@ -92,7 +91,7 @@ div[id="apijsDialog"] * { margin:0; padding:0; }
 #apijsBox.progress rect.auto { width:20%; -webkit-animation:apijsProgress 10s infinite linear; animation:apijsProgress 10s infinite linear; }
 #apijsBox.progress rect.end { width:100%; -webkit-animation:apijsProgress 10s infinite 3s linear; animation:apijsProgress 10s infinite 3s linear; }
 
-/* &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& image d'attente &&& **
+/* &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& waiting image &&& **
  * (loading) waiting photo video iframe ajax */
 #apijsBox svg.loader { position:absolute; display:none; margin:auto; width:128px; height:128px; pointer-events:none; }
 #apijsBox svg.loader path { fill:#808080; }
@@ -105,14 +104,17 @@ div[id="apijsDialog"] * { margin:0; padding:0; }
 #apijsBox.photo svg.loader, #apijsBox.video svg.loader { right:0; bottom:calc(50% - 64px); left:0; transform:none; -webkit-transform:none; }
 #apijsBox.iframe svg.loader, #apijsBox.ajax svg.loader { right:0; bottom:calc(50% - 64px); left:0; }
 
-/* &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& boutons &&& */
+/* &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& buttons &&& */
 #apijsBox button {
 	font-size:0.85em; text-decoration:none; border:0;
 	transition:color 0.4s, border-color 0.4s, background-color 0.4s, opacity 0.4s;
 }
 
 #apijsBox button::-moz-focus-inner { padding:0; outline:0; border:0; }
-#apijsBox button:hover, #apijsBox button:active, #apijsBox button:focus { outline:0; }
+
+#apijsBox input:not([type="checkbox"]):not([type="radio"]):hover,
+#apijsBox input:not([type="checkbox"]):not([type="radio"]):active,
+#apijsBox input:not([type="checkbox"]):not([type="radio"]):focus { outline:0; border-color:#333 !important; }
 
 #apijsBox div.btns { position:absolute; right:0.8em; bottom:0.6em; }
 #apijsBox div.btns.upload { position:relative; right:inherit; left:inherit; }
@@ -134,10 +136,10 @@ div[id="apijsDialog"] * { margin:0; padding:0; }
 #apijsBox div.btns button.browse { display:inline-block; margin:0.5em 0; }
 
 #apijsBox div.btns button:hover:not(:disabled), #apijsBox div.btns button:active:not(:disabled),
-#apijsBox div.btns button:focus:not(:disabled) { border-color:#555; background-color:#F4F4F4; }
+#apijsBox div.btns button:focus:not(:disabled) { outline:0; border-color:#555; background-color:#F4F4F4; }
 #apijsBox div.btns button:focus:not(:hover) { -webkit-animation:apijsFocus 1s infinite; animation:apijsFocus 1s infinite; }
 
-/* &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& dialogues photo et vidéo &&& */
+/* &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& photo and video dialogs &&& */
 #apijsBox dl.media { display:flex; flex-direction:column-reverse; flex:1; overflow:hidden; color:white; }
 
 #apijsBox dl.media dt { position:relative; display:flex; flex-direction:column; flex:1; overflow:hidden; }
@@ -149,7 +151,7 @@ div[id="apijsDialog"] * { margin:0; padding:0; }
 #apijsBox dl.media dd { line-height:1.5rem; font-size:0.9em; background-color:#666; }
 #apijsBox dl.media dd span { margin:0 0.6em; font-size:0.9em; font-style:italic; }
 
-/* &&&&&&&&&&&&&&&&&&&& bouton de fermeture &&& */
+/* &&&&&&&&&&&&&&&&&&&&&&&&&&& close button &&& */
 #apijsBox div.close { position:absolute; top:-2px; right:-2px; padding:0 0 3em 3em; z-index:99600; }
 
 #apijsBox div.close button {
@@ -158,7 +160,7 @@ div[id="apijsDialog"] * { margin:0; padding:0; }
 	color:white; border:2px solid white; border-radius:0 0 0 0.8em; background-color:black;
 }
 
-/* &&&&&&&&&&&&&&&&&& boutons de navigation &&& */
+/* &&&&&&&&&&&&&&&&&&&&& navigation buttons &&& */
 #apijsBox div.navigation button { position:absolute; top:5rem; bottom:5rem; background-color:transparent; opacity:0.5; }
 #apijsBox div.navigation button:hover, #apijsBox div.navigation button:active, #apijsBox div.navigation button:focus { opacity:1; }
 #apijsBox div.navigation button:disabled { opacity:0; cursor:default; }
@@ -168,12 +170,12 @@ div[id="apijsDialog"] * { margin:0; padding:0; }
 	border-top:2px solid white; border-left:2px solid white;
 }
 
-#apijsBox div.navigation button.prev { left:0; padding:0 20% 0 2em; }
+#apijsBox div.navigation button.prev { left:0; padding:0 15% 0 2em; }
 #apijsBox div.navigation button.prev span { transform:rotate(-45deg); -webkit-transform:rotate(-45deg); }
-#apijsBox div.navigation button.next { right:0; padding:0 2em 0 20%; }
+#apijsBox div.navigation button.next { right:0; padding:0 2em 0 15%; }
 #apijsBox div.navigation button.next span { transform:rotate(-225deg); -webkit-transform:rotate(-225deg); }
 
-/* &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& clavier &&& */
+/* &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& keyboard &&& */
 #apijsBox ul.kbd {
 	display:flex; justify-content:center; margin:0; text-align:center;
 	font-size:0.8em; white-space:nowrap; list-style:none; background-color:#777;
@@ -228,5 +230,5 @@ div[id="apijsDialog"] * { margin:0; padding:0; }
 @-webkit-keyframes apijsProgress {  0% { width:20%; } 50% { left:80%; } 100% { width:20%; } }
 @keyframes         apijsFocus    { 50% { border-color:#BBB; } }
 @-webkit-keyframes apijsFocus    { 50% { border-color:#BBB; } }
-@keyframes         apijsReplace  { 50% { color:transparent; } 100% { content:attr(data-new); } }
-@-webkit-keyframes apijsReplace  { 50% { color:transparent; } 100% { content:attr(data-new); } }
+@keyframes         apijsReplace  { 0% { color:transparent; } }
+@-webkit-keyframes apijsReplace  { 0% { color:transparent; } }

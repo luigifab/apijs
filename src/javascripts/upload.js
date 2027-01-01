@@ -1,8 +1,8 @@
 /**
  * Created L/13/04/2009
- * Updated D/03/12/2023
+ * Updated M/08/12/2026
  *
- * Copyright 2008-2025 | Fabrice Creuzot (luigifab) <code~luigifab~fr>
+ * Copyright 2008-2027 | Fabrice Creuzot (luigifab) <code~luigifab~fr>
  * https://github.com/luigifab/apijs
  *
  * This program is free software, you can redistribute it or modify
@@ -22,8 +22,8 @@ apijs.core.upload = function () {
 	this.title    = null;
 	this.action   = null;
 	this.input    = null;
-	this.onemax   = 0; // taille d'un seul fichier
-	this.allmax   = 0; // taille de tous les fichiers
+	this.onemax   = 0;
+	this.allmax   = 0;
 	this.exts     = null;
 	this.callback = null;
 	this.args     = null;
@@ -140,7 +140,7 @@ apijs.core.upload = function () {
 
 		if (this.exts) {
 
-			// 1048576 octet = 1 Mo
+			// 1048576 octets = 1 Mo
 			// @see https://stackoverflow.com/a/24775765/2980105
 			apijs.toArray(elem.files, (this.allmax > 0) ? 999 : 1).forEach(function (file, idx) {
 
@@ -148,7 +148,7 @@ apijs.core.upload = function () {
 				txt = apijs.formatNumber((txt < 0.01) ? 0.01 : txt);
 				txt = ((paste || (this.allmax > 0)) ?
 					'<td class="nb">' + (paste ? (new Date()).toTimeString().substring(0, 8) : idx + 1) + '</td>' : '') +
-					'<td class="name">' + file.name + '</td>' +
+					'<td class="name">' + file.name.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</td>' +
 					'<td class="size">' + apijs.i18n.translate(166, txt) + '</td>';
 
 				if ((this.exts.join() !== '*') && !this.exts.has(file.name.slice(file.name.lastIndexOf('.') + 1).toLowerCase())) {
@@ -256,7 +256,7 @@ apijs.core.upload = function () {
 		this.updateTitle();
 
 		if (typeof key == 'number')
-			txt = '[p]' + apijs.i18n.translate(key) + '[/p] ' + txt;
+			txt = '[p]' + apijs.i18n.translate(key) + '[/p][div class="errmsg"]' + txt + '[/div]';
 		else if (typeof txt != 'string')
 			txt = '[p]' + apijs.i18n.translate(193) + '[/p]';
 
@@ -275,9 +275,9 @@ apijs.core.upload = function () {
 			this.end = currentTime;
 
 			// Math.floor = entier inférieur, Math.ceil = entier supérieur, Math.round = au mieux
-			// ev.loaded = nombre d'octet envoyé sur le serveur
-			// ev.total  = nombre d'octet à envoyer sur le serveur
-			// pourcentage = nombre d'octet envoyé * 100 / nombre d'octet à envoyer
+			//   ev.loaded = nombre d'octets envoyés sur le serveur
+			//   ev.total  = nombre d'octets à envoyer sur le serveur
+			// pourcentage = nombre d'octets envoyés * 100 / nombre d'octets à envoyer
 			percent = Math.floor((ev.loaded * 100) / ev.total);
 
 			if ((percent > 0) && (percent < 100)) {
@@ -296,7 +296,7 @@ apijs.core.upload = function () {
 					time = Math.ceil(time / 10) * 10;
 					mins = Math.ceil(time / 60);
 
-					// vitesse = taille téléchargé / temps écoulé / 1024
+					// vitesse = taille téléchargée / temps écoulé / 1024
 					rate = Math.round(ev.loaded / elapsedTime / 1024);
 
 					if ((elapsedTime < 40) || (totalTime < 90)) { key = 184; time = null; } // "§% - § ko/s"
@@ -316,7 +316,7 @@ apijs.core.upload = function () {
 			time = Math.round(new Date().getTime() / 1000) - this.start;
 			mins = Math.ceil(time / 60);
 
-			// vitesse = taille total / temps total / 1024
+			// vitesse = taille totale / temps total / 1024
 			rate = Math.round(ev.loaded / time / 1024);
 
 			if ((rate > 0) && (rate !== Infinity)) {
@@ -340,13 +340,15 @@ apijs.core.upload = function () {
 
 		if (percent > 99) {
 			data = '100%';
-			rect.setAttribute('class', 'end');
+			// @see https://www.xjavascript.com/blog/css-animation-doesn-t-restart-when-resetting-class/#4-1-force-a-reflow-repaint
+			rect.classList.remove('auto');
+			rect.offsetHeight;
+			rect.classList.add('end');
+			//rect.setAttribute('class', 'end');
 			rect.style.width = '';
 			var elem = apijs.html('p');
-			elem.setAttribute('data-old', elem.textContent);
-			elem.setAttribute('data-new', apijs.i18n.translate(126));
 			elem.setAttribute('class', 'anim');
-			elem.textContent = '';
+			elem.textContent = apijs.i18n.translate(126);
 		}
 		else {
 			rect.style.width = data = percent + '%';
